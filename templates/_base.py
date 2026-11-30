@@ -786,6 +786,11 @@ body .dz-wide>.dz-side .add-btn:hover{background:#f1f1f1;border-color:#f1f1f1}
 .card .kws span{font-size:10px;padding:0 .3em}
 :is(#kwcards,#url + .cards,#html + .cards) .card:has(.kws) p{padding-bottom:0}
 @media (prefers-reduced-motion: reduce){:is(#kwcards,#url + .cards,#html + .cards) .card{transition:none}}
+/* 修正：長印章把標題欄擠成直排 —— 標題欄保底寬度，印章限寬並自動換行 */
+:is(#kwcards,#url + .cards,#html + .cards) .card{grid-template-columns:auto minmax(6.5em,1fr) minmax(0,max-content)}
+:is(#kwcards,#url + .cards,#html + .cards) .card h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
+:is(#kwcards,#url + .cards,#html + .cards) .card .st{max-width:9.5rem;text-align:center;line-height:1.3;padding:.15rem .45rem;margin-right:.7rem}
+
 
 /* ===== 簽證章頁（白名單）：每個網域是一枚蓋在通行頁上的章 ===== */
 .dz-split .dz-main>.cards{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;background:#fafafa repeating-linear-gradient(135deg,rgba(0,0,0,.028) 0 1px,transparent 1px 8px);border:1px dashed #b5b5b5;padding:1.5rem 1.3rem 1.7rem;position:relative}
