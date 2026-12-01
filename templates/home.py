@@ -573,15 +573,14 @@ if(qbox&&KW&&KW.length){
 }
 
 /* 6. 模型指標：數字滾動 + 進度條 */
-var tbl=document.querySelector('.mt4');
-if(tbl){
+all('.mt4').forEach(function(tbl){
   var cus=all('.cu',tbl);
   if(HAS_IO&&!RM)cus.forEach(function(el){el.textContent='0.00';});
   onView([tbl],function(){
     tbl.classList.add('in');
     cus.forEach(function(el){var to=parseFloat(el.getAttribute('data-to'));tween(0,to,1100,function(x){el.textContent=x.toFixed(2);});});
   },.35);
-}
+});
 })();
 </script>
 """
